@@ -1,7 +1,0 @@
-{
-  "version": 1,
-  "description": "Attention gating for the single global focus.",
-  "prompt": {
-    "sections": ["FOCUS"]
-  }
-}
