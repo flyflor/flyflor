@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.flyflor/
+*.sock
+coverage/
+.DS_Store
