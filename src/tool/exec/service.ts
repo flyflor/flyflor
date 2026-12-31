@@ -143,6 +143,14 @@ export class Exec {
                 if ((await command.exited) === 0) return;
             } else {
                 process.kill(-child.pid, 'SIGKILL');
+                // A fork in progress can join the group after the first signal.
+                // Reap the shell before sweeping its group, without waiting on inherited pipes.
+                await child.exited;
+                try {
+                    process.kill(-child.pid, 'SIGKILL');
+                } catch {
+                    // The group normally no longer exists.
+                }
                 return;
             }
         } catch {

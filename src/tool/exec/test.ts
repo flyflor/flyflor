@@ -1,4 +1,4 @@
-import { test, expect, afterEach, beforeEach } from 'bun:test';
+import { test, expect, afterEach, beforeEach, spyOn } from 'bun:test';
 import { Container } from '../../container';
 import { Exec } from './service';
 import type { Workspace } from '../../project';
@@ -82,3 +82,26 @@ test('cancels a running command from an output event and records one terminal', 
     const end = exec.events.snapshot().filter((e) => e.name.startsWith('exec.run.') && e.name !== 'exec.run.started');
     expect(end.map((e) => e.name)).toEqual(['exec.run.cancelled']);
 });
+
+test.skipIf(process.platform === 'win32')(
+    'sweeps the same process group after the shell exits on cancellation',
+    async () => {
+        const input = new AbortController();
+        const kill = spyOn(process, 'kill');
+        const off = exec.events.subscribe({ names: ['exec.output'] }, () => input.abort());
+        try {
+            const command = 'printf "ready\\n"; cat </dev/zero >/dev/null';
+            await expect(exec.run({ command }, workspace, {}, input.signal)).rejects.toMatchObject({
+                name: 'AbortError',
+            });
+            const groups = kill.mock.calls
+                .filter(([pid, signal]) => pid < 0 && signal === 'SIGKILL')
+                .map(([pid]) => pid);
+            expect(groups).toHaveLength(2);
+            expect(groups[1]).toBe(groups[0]);
+        } finally {
+            off();
+            kill.mockRestore();
+        }
+    },
+);

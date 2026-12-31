@@ -24,12 +24,18 @@ class Acceptance {
             mock.handler = (input) => mock.scenario(input);
             const frames: Message[] = [];
             const running = Promise.withResolvers<void>();
+            const cancellation = { turn: crypto.randomUUID(), span: crypto.randomUUID() };
             client = await launch(command, {
                 cwd: mock.cwd,
                 root: mock.root,
                 frame: (message) => frames.push(message),
                 render: (event) => {
-                    if (event.name === 'exec.output' && event.data.text.includes('running')) running.resolve();
+                    if (
+                        event.turn === cancellation.turn &&
+                        event.name === 'exec.output' &&
+                        event.data.stream === 'stdout'
+                    )
+                        running.resolve();
                 },
             });
             const session = await client.session;
@@ -97,7 +103,7 @@ class Acceptance {
             await assert.rejects(client.call('chat.start', { text: 'badstream' }));
             assert.equal((await client.call('chat.history', {})).messages.length, 0);
             this.pass('reset and truncated model stream rollback');
-            const pending = client.call('chat.start', { text: 'cancel' });
+            const pending = client.call('chat.start', { text: 'cancel' }, cancellation);
             await Promise.race([
                 running.promise,
                 pending.then(() => {
@@ -106,7 +112,9 @@ class Acceptance {
             ]);
             assert.equal((await client.call('chat.cancel', {})).cancelled, true);
             await assert.rejects(pending, (error: { code: string }) => error.code === 'CANCELLED');
-            assert.ok(client.timeline.ordered().some((e) => e.name === 'exec.run.cancelled'));
+            const cancelled = client.timeline.ordered().filter((event) => event.turn === cancellation.turn);
+            assert.equal(cancelled.filter((event) => event.name === 'exec.run.cancelled').length, 1);
+            assert.equal(cancelled.filter((event) => event.name === 'agent.turn.cancelled').length, 1);
             this.pass('command cancellation and terminal error');
             const reply = await client.call('chat.start', { text: 'local' });
             const inference = client.timeline.ordered().filter((e) => e.turn === reply.turn);
