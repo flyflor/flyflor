@@ -1,5 +1,6 @@
+import { realpath } from 'node:fs/promises';
 import { join } from 'node:path';
-import { Component, Inject, Singleton } from '../container';
+import { Component, Init, Inject, Singleton } from '../container';
 import { Config, type Configuration } from '../config';
 import { Context, type Calibration } from '../context';
 import { EventCenter, type Scope, type Operation } from '../event';
@@ -53,15 +54,21 @@ export class AgentService {
     @Inject() public cluster!: Cluster;
     private readonly sessions: Map<string, Conversation>;
     private readonly closing: Map<string, Promise<void>>;
+    private launchDirectory!: string;
     public constructor() {
         this.sessions = new Map();
         this.closing = new Map();
+    }
+    @Init()
+    private async initialize() {
+        // Use the same canonical form as project discovery, including Windows short paths.
+        this.launchDirectory = await realpath(process.cwd());
     }
     public open(session: string, parent: Scope = {}) {
         const op = this.events.begin('session.open', {}, { ...parent, session });
         try {
             if (this.sessions.has(session) || this.closing.has(session)) throw new Error('Session already exists');
-            const cwd = process.cwd();
+            const cwd = this.launchDirectory;
             this.sessions.set(session, { agent: crypto.randomUUID(), cwd, messages: [], calibration: { ratio: 3 } });
             op.finish({ cwd });
         } catch (error) {
@@ -77,7 +84,7 @@ export class AgentService {
             state.messages = [];
             state.identity = undefined;
             state.workspace = undefined;
-            state.cwd = process.cwd();
+            state.cwd = this.launchDirectory;
             state.calibration = { ratio: 3 };
             op.finish({});
             return { reset: true };

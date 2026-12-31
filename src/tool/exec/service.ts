@@ -47,7 +47,8 @@ export class Exec {
         try {
             signal.throwIfAborted();
             const windows = process.platform === 'win32';
-            const args = windows ? [shell, '/d', '/s', '/c', command] : [shell, '-c', command];
+            // cmd /s /c strips the outer pair. Keep quotes inside the command verbatim.
+            const args = windows ? [shell, '/d', '/s', '/c', '"' + command + '"'] : [shell, '-c', command];
             const child = Bun.spawn(args, {
                 cwd,
                 stdin: 'ignore',
@@ -55,6 +56,7 @@ export class Exec {
                 stderr: 'pipe',
                 detached: !windows,
                 windowsHide: true,
+                windowsVerbatimArguments: windows,
             });
             let kill: Promise<void> | undefined;
             const abort = () => {

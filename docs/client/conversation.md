@@ -17,7 +17,7 @@ const imagesAllowed = info.modalities?.includes('image')
 
 ## 提交与停止
 
-会话随已认证的连接存在。一个连接同一时间只接受一个 chat.start，模型、工作目录、历史和取消均按连接隔离。每轮重新读取配置、提示词和项目规则。模型身份变化时从空上下文开始。主子任务的工作目录互不影响，主任务显式切换的目录保留到下一轮，chat.reset 恢复启动目录。
+会话随已认证的连接存在。一个连接同一时间只接受一个 chat.start，模型、工作目录、历史和取消均按连接隔离。每轮重新读取配置、提示词和项目规则。模型身份变化时从空上下文开始。主子任务的工作目录互不影响，主任务显式切换的目录保留到下一轮，chat.reset 恢复启动目录。会话创建、项目发现和重置均使用真实路径。Windows 的短目录名会展开，客户端应以 chat.history 返回的 cwd 更新目录显示。
 
 ```ts
 const trace = { turn: crypto.randomUUID(), span: crypto.randomUUID() }

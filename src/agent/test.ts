@@ -1,4 +1,5 @@
 import { beforeAll, beforeEach, afterEach, afterAll, expect, test, describe } from 'bun:test';
+import { rejects } from 'node:assert/strict';
 import { resolve, join } from 'node:path';
 import { readFile, realpath, writeFile } from 'node:fs/promises';
 import { Mock } from '../../example/mock';
@@ -333,6 +334,7 @@ describe('Agent on the public wire', () => {
     });
     test('one-off cwd does not change the agent, explicit change persists across model failure until reset', async () => {
         const cwd = await realpath(mock.cwd);
+        expect(await client.call('chat.history', {})).toEqual({ cwd, messages: [] });
         const pwd = process.platform === 'win32' ? 'cd' : 'pwd';
         mock.handler = (input) => {
             const last = input.messages.at(-1)!;
@@ -340,12 +342,12 @@ describe('Agent on the public wire', () => {
             if (last.tool_call_id === 'once') return mock.tool('exec', { cwd: 'part' }, 'move');
             return mock.stream(['partial'], false);
         };
-        await expect(client.call('chat.start', { text: 'move' })).rejects.toThrow();
+        await rejects(client.call('chat.start', { text: 'move' }), { code: 'INTERNAL_ERROR' });
         expect(mock.calls[1]!.messages[0]!.content).not.toContain('PART_GUIDE');
         expect(mock.calls[2]!.messages[0]!.content).toContain('PART_GUIDE');
         expect(await client.call('chat.history', {})).toEqual({ cwd: join(cwd, 'part'), messages: [] });
         await client.call('chat.reset', {});
-        expect((await client.call('chat.history', {})).cwd).toEqual(cwd);
+        expect(await client.call('chat.history', {})).toEqual({ cwd, messages: [] });
     });
     test('never executes incomplete tool calls and does not replay an interrupted command', async () => {
         mock.handler = () => mock.tool('exec', { command: 'echo unwanted' }, 'truncated', 'length');

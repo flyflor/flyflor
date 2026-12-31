@@ -42,6 +42,15 @@ test('preserves nonzero exit, separated streams, and no process directory change
     expect(chunks.map((e) => e.data.sequence)).toEqual(chunks.map((_, i) => i));
     expect(chunks.at(-1)?.data.bytes).toBe(result.bytes);
 });
+test('preserves a quoted executable and literal shell operators inside a quoted argument', async () => {
+    const command = `"${process.execPath}" -e "process.stdout.write('left & right | next')"`;
+    const result = await exec.run({ command }, workspace, {}, signal);
+    if (!('stdout' in result)) throw new Error('no output');
+    expect(result.stderr).toBe('');
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout).toBe('left & right | next');
+    expect(result.truncated).toBe(false);
+});
 test('bounds both streams together with ordered Unicode-safe fragments and a single truncation marker', async () => {
     const executable = process.execPath.replaceAll('"', '');
     const result = await exec.run(
@@ -51,6 +60,8 @@ test('bounds both streams together with ordered Unicode-safe fragments and a sin
         signal,
     );
     if (!('stdout' in result)) throw new Error('no output');
+    expect(result.stderr).toBe('');
+    expect(result.exitCode).toBe(0);
     expect(result.truncated).toBe(true);
     expect(result.bytes).toBe(200000);
     expect(result.stdout).toBe('📌'.repeat(30000));
