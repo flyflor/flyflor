@@ -1,0 +1,44 @@
+{
+    "name": "cluster",
+    // 传入一组独立子任务或一组离线建议判断，两者只能选一。子智能体继承当前目录，只能调用 exec，结果按输入顺序返回。choice 选择候选项，noul 进行是非判断，score 从低到高选择评分等级。建议不会授权或执行动作。
+    "description": "Submit either independent child tasks or offline advisory decisions. Children inherit the current directory, use exec only and return results in input order. Use choice to select an option, noul for a yes/no judgment and score to rate on an ascending scale. Advice never grants authority or executes actions.",
+    "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "oneOf": [{ "required": ["tasks"] }, { "required": ["decisions"] }],
+        "properties": {
+            "tasks": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 8,
+                "items": { "type": "string", "minLength": 1, "maxLength": 8192 },
+            },
+            "decisions": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 16,
+                "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["type", "question", "state"],
+                    "properties": {
+                        "type": { "type": "string", "enum": ["choice", "noul", "score"] },
+                        "question": { "type": "string", "minLength": 1, "maxLength": 2048 },
+                        "state": { "type": "string", "maxLength": 8192 },
+                        "options": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 10,
+                            "uniqueItems": true,
+                            "items": { "type": "string", "minLength": 1, "maxLength": 256 },
+                        },
+                    },
+                    "oneOf": [
+                        { "properties": { "type": { "enum": ["choice", "score"] } }, "required": ["options"] },
+                        { "properties": { "type": { "const": "noul" } }, "not": { "required": ["options"] } },
+                    ],
+                },
+            },
+        },
+    },
+}

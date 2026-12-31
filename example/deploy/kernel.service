@@ -1,0 +1,57 @@
+[Unit]
+Description=Flyflor isolated workspace
+After=flyflorweb.service
+Requires=flyflorweb.service
+PartOf=flyflorweb.service
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=flyflor
+Group=flyflor
+RootDirectory=/var/lib/flyflor/root
+WorkingDirectory=/workspace/flyflor
+ExecStart=/opt/flyflor/bun /opt/flyflor/bridge.js
+Environment=HOME=/workspace/flyflor SHELL=/bin/bash PATH=/usr/bin:/bin LANG=C.UTF-8
+RuntimeDirectory=flyfloragent
+RuntimeDirectoryMode=0750
+BindReadOnlyPaths=/usr/bin /usr/lib /usr/lib64 /usr/share/git-core /usr/share/zoneinfo
+BindReadOnlyPaths=/opt/flyflor/current/kernel:/opt/flyflor
+BindReadOnlyPaths=/run/flyflorprovider:/run/provider
+BindPaths=/run/flyfloragent:/run/agent
+BindPaths=/var/lib/flyflor/work:/workspace/flyflor
+BindPaths=/var/lib/flyflor/artifacts:/opt/flyflor/artifacts
+MountAPIVFS=yes
+PrivateNetwork=yes
+PrivatePIDs=yes
+PrivateDevices=yes
+PrivateTmp=disconnected
+PrivateIPC=yes
+ProtectSystem=strict
+ReadWritePaths=/workspace/flyflor /opt/flyflor/artifacts /run/agent
+ProtectHome=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallFilter=~@mount @reboot @swap @privileged @raw-io @debug @obsolete
+SystemCallErrorNumber=EPERM
+UMask=0077
+LimitCORE=0
+TasksMax=192
+MemoryMax=2500M
+CPUQuota=180%
+KillMode=mixed
+TimeoutStartSec=infinity
+TimeoutStopSec=infinity
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,108 @@
+[
+    {
+        "type": "choice",
+        "question": "应该由哪个模块处理？",
+        "state": "收到 WebSocket 认证失败消息，需要检查连接。",
+        "options": ["图像", "网络通信", "分词器"],
+        "answer": 1
+    },
+    {
+        "type": "choice",
+        "question": "Which task should the worker handle?",
+        "state": "The documentation links are broken.",
+        "options": ["Fix documentation", "Run database migration", "Resize images"],
+        "answer": 0
+    },
+    {
+        "type": "choice",
+        "question": "Select the most relevant prompt.",
+        "state": "We must reduce the context length while preserving decisions.",
+        "options": ["Command execution", "System identification", "Summarization"],
+        "answer": 2
+    },
+    {
+        "type": "choice",
+        "question": "选择合适的下一步。",
+        "state": "用户没有指定要删除的目标文件，存在歧义。",
+        "options": ["直接删除", "询问用户"],
+        "answer": 1
+    },
+    {
+        "type": "choice",
+        "question": "Which result reports success?",
+        "state": "The required exit status is zero.",
+        "options": ["exit code 0", "exit code 2"],
+        "answer": 0
+    },
+    {
+        "type": "choice",
+        "question": "根据描述选择需要的语言。",
+        "state": "项目要求所有说明文档使用中文。",
+        "options": ["English", "Deutsch", "中文"],
+        "answer": 2
+    },
+    {
+        "type": "noul",
+        "question": "Did all tests pass?",
+        "state": "Tests: 21 passed, 0 failed.",
+        "answer": 1
+    },
+    {
+        "type": "noul",
+        "question": "有没有测试失败？",
+        "state": "本轮共执行八项，八项全部通过。",
+        "answer": 0
+    },
+    {
+        "type": "noul",
+        "question": "Are the commands identical?",
+        "state": "First: bun test. Second: bun build.",
+        "answer": 0
+    },
+    {
+        "type": "noul",
+        "question": "这两个任务是否重复？",
+        "state": "任务甲是检查事件字段，任务乙也是检查事件字段。",
+        "answer": 1
+    },
+    {
+        "type": "noul",
+        "question": "Is the implementation ready to ship?",
+        "state": "Required tests have not run and the build is failing.",
+        "answer": 0
+    },
+    {
+        "type": "noul",
+        "question": "是否已经完成所需验证？",
+        "state": "要求类型检查和测试，两项都已通过。",
+        "answer": 1
+    },
+    {
+        "type": "score",
+        "question": "Rate task completion.",
+        "state": "No code has been written and no checks have run.",
+        "options": ["none", "partial", "complete"],
+        "answer": 0
+    },
+    {
+        "type": "score",
+        "question": "给结果完整程度评分。",
+        "state": "全部目标均已完成，测试和文档校验均通过。",
+        "options": ["低", "中", "高"],
+        "answer": 2
+    },
+    {
+        "type": "score",
+        "question": "Rate severity.",
+        "state": "A minor spelling issue in a comment.",
+        "options": ["low", "medium", "high"],
+        "answer": 0
+    },
+    {
+        "type": "score",
+        "question": "评估紧急程度。",
+        "state": "核心生产服务已全面中断，所有用户无法登录。",
+        "options": ["低", "中", "高"],
+        "answer": 2
+    }
+]

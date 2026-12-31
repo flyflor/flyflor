@@ -1,0 +1,8 @@
+{
+    // 选择、评分或是非判断的问题，后面填入具体问题。
+    "head": "{{type}} question: {{question}}",
+    // 依次填入状态和问题，以换行分隔。
+    "pair": "{{state}}\n{{question}}",
+    // 假，即该陈述不成立。真，即该陈述成立。
+    "noul": ["false: no, the statement does not hold", "true: yes, the statement holds"],
+}

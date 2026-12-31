@@ -1,0 +1,104 @@
+{
+    "julia": {
+        "id": "DungxND/Julia-1.5-ONNX",
+        "revision": "f895ef8bd1f4d090cf2f8fbcb83f8385c3b20808",
+        "license": "apache-2.0",
+        "files": {
+            "model.onnx": "fd04616db5ffe62ab60046177866693e425aa55b5dcc99b8cdfcbd768df1e24a",
+            "tokenizer.json": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+            "tokenizer_config.json": "d494cf770bcb67f45e2191432c9f38ad26033c9f61c3309d5075d774b06d19e6",
+            "README.md": "b877d6ab1dd628ca786b913a9aafb099211c9063c6f4203f4ca427fd3fe52d46"
+        },
+        "decision": {
+            "model": "julia",
+            "graph": "models/julia/model.onnx",
+            "tokenizer": "models/julia/tokenizer.json",
+            "settings": "models/julia/tokenizer_config.json",
+            "architecture": "marker",
+            "maxTokens": 512,
+            "threads": 2,
+            "threshold": 0.75,
+            "temperature": [1, 1, 1]
+        }
+    },
+    "laya": {
+        "id": "androidli/laya-multilingual-onnx-int4",
+        "revision": "ad024da1cc6abb5fed4dbdd60352387bec78a5c5",
+        "license": "apache-2.0",
+        "files": {
+            "laya-multilingual-int4-layer32-vocab128.onnx": "82a8b4e328d9930cfa9f1383170bb8a17f68120afca1ff0f8b41c73c6e3b973e",
+            "tokenizer/tokenizer.json": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+            "tokenizer/tokenizer_config.json": "6c6b2d8e3c84ce0e671c129cd6b374b235d6f9863042a5836358d00a89bbb5a1",
+            "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+            "README.md": "1f6f3566f1b97e720fb34b6ee874ed8668ba9d8500ca50c3b51a0497342cf858",
+            "laya-multilingual-int4-layer32-vocab128.onnx.data": "ed2277fd2186b8ff5e32f1aa0f1f27ef0054e807f203cff330c387df931e3468"
+        },
+        "decision": {
+            "model": "laya",
+            "graph": "models/laya/laya-multilingual-int4-layer32-vocab128.onnx",
+            "tokenizer": "models/laya/tokenizer/tokenizer.json",
+            "settings": "models/laya/tokenizer/tokenizer_config.json",
+            "architecture": "marker",
+            "maxTokens": 512,
+            "threads": 2,
+            "threshold": 0.75,
+            "temperature": [1, 1, 1],
+            "external": "models/laya/laya-multilingual-int4-layer32-vocab128.onnx.data"
+        }
+    },
+    "largha": {
+        "id": "ahmadw/Phocinae-Largha-150M-v1-ONNX",
+        "revision": "756c3534cafec86b883a3f8fe557397b2d49cf14",
+        "license": "apache-2.0",
+        "files": {
+            "onnx/model_fp16.onnx": "1bb84142c83d6449e656282c9408bc607eff8f8f1e94239d9c5d674443209f5a",
+            "tokenizer/tokenizer.json": "609d8f4c067cd3950f88594c5a802616cea245823836ef5848ee4fc40aab5b6f",
+            "tokenizer/tokenizer_config.json": "cb01c24cdc73e85640cb6bcde2469cc4b05b7c184664cb57f6ccfc7b5a45d779",
+            "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+            "NOTICE": "b1614d039f6170ffc0a393247d91b95da4bf8dac90cc63c1c9b8b30f42a8ab3b",
+            "README.md": "52560cd26dcc4c677c8bb091f6a40b9b1a2c2bc44a692b19326feeb167692cc1"
+        },
+        "decision": {
+            "model": "largha",
+            "graph": "models/largha/onnx/model_fp16.onnx",
+            "tokenizer": "models/largha/tokenizer/tokenizer.json",
+            "settings": "models/largha/tokenizer/tokenizer_config.json",
+            "architecture": "marker",
+            "maxTokens": 512,
+            "threads": 2,
+            "threshold": 0.75,
+            "temperature": [0.8660205006599426, 0.8081192374229431, 0.6624661087989807]
+        }
+    },
+    "tamev": {
+        "id": "Tamkimd/tamev-nano-tinybert",
+        "revision": "ad15b45f35526070d48fb91f6597d2805a2d80af",
+        "license": "apache-2.0",
+        "files": {
+            "model_int8.onnx": "a83a4604a803df9efed89ed2e419184c2a1de995174ae6e8b3682de985c47484",
+            "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+            "tokenizer_config.json": "9f0c2c65a70ea18113ffa2e717103e7210ea826e7acc3442b69b346686b55a48",
+            "LICENSE": "492278da15fd252fd20f4a369c32d67f1bcc0eddd1c7f2da72c7fa562dd90791",
+            "README.md": "fdad3124dac309ddc8d0c4d696e3a6b8a686a3d3ba4f391db56bb3e7d9357c29"
+        },
+        "decision": {
+            "model": "tamev",
+            "graph": "models/tamev/model_int8.onnx",
+            "tokenizer": "models/tamev/tokenizer.json",
+            "settings": "models/tamev/tokenizer_config.json",
+            "architecture": "pair",
+            "maxTokens": 512,
+            "threads": 2,
+            "threshold": 0.75,
+            "temperature": [1, 1, 1],
+            "calibration": {
+                "2": 0.8208,
+                "3": 1.094,
+                "4": 0.86,
+                "5": 1.2479,
+                "14": 1.7086,
+                "77": 1.5835
+            }
+        }
+    }
+}

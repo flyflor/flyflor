@@ -1,23 +1,47 @@
-name: CI
-on: [push, pull_request]
+name: Flyflor
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
 jobs:
-  native:
+  verify:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest, windows-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: "1.4.0"
+          bun-version: 1.4.2
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
-      - run: bun test
+      - run: bun run docs
+      - run: bun run test
+      - run: bun run example
+      - run: bun run frontend
       - run: bun run build
-      - run: bun run test/binary-smoke.ts
+      - run: bun run smoke
+      - run: bun run models
+      - run: bun run smoke --local
+      - run: bun run package
+      - run: bun run verify
+      - run: bun run kit --verify
+      - name: Preserve executable permissions
+        shell: bash
+        run: |
+          for directory in dist/flyflor-*/; do
+            tar -czf "dist/$(basename "$directory").tar.gz" -C "$directory" .
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: flyflor-${{ matrix.os }}
-          path: dist/flyflor*
+          path: |
+            dist/flyflor-*.tar.gz
+            dist/flyflor-client-*.zip
+          if-no-files-found: error

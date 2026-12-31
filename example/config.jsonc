@@ -1,0 +1,23 @@
+{
+    "model": {
+        "protocol": "openai",
+        "baseUrl": "https://api.deepseek.com/v1",
+        "id": "deepseek-flash",
+        "switch": "deepseek",
+        "contextWindow": 1000000,
+        "maxOutputTokens": 8192,
+        "modalities": ["text"],
+        "thinking": "disabled",
+    },
+    "decision": {
+        "model": "julia",
+        "graph": "models/julia/model.onnx",
+        "tokenizer": "models/julia/tokenizer.json",
+        "settings": "models/julia/tokenizer_config.json",
+        "architecture": "marker",
+        "maxTokens": 512,
+        "threads": 2,
+        "threshold": 0.75,
+        "temperature": [1, 1, 1],
+    },
+}

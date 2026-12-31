@@ -1,0 +1,17 @@
+node_modules/
+.flyflor/
+dist/
+coverage/
+.harness/
+.refencene/
+.github/
+.DS_Store
+bun.lock
+/config.jsonc
+/app
+/app.exe
+/models/
+/runtime/
+/artifacts/
+
+/docs/protocol/schema.json

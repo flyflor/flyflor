@@ -1,0 +1,14 @@
+{
+    "name": "exec",
+    // 使用当前用户的系统 Shell 执行命令。仅提供 cwd 时切换本智能体的目录并重新加载项目规则。两个参数同时提供时目录只适用于此次命令。非零退出码是执行结果。
+    "description": "Run a command using the current user's system shell. With cwd alone, change this agent's directory and refresh project instructions. With both arguments, cwd applies only to this command. Nonzero exits are results.",
+    "input": {
+        "type": "object",
+        "properties": {
+            "command": { "type": "string", "minLength": 1, "maxLength": 65536 },
+            "cwd": { "type": "string", "minLength": 1, "maxLength": 4096 },
+        },
+        "anyOf": [{ "required": ["command"] }, { "required": ["cwd"] }],
+        "additionalProperties": false,
+    },
+}

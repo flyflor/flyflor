@@ -1,0 +1,39 @@
+[Unit]
+Description=Flyflor authenticated web gateway
+After=network-online.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=flyflorweb
+SupplementaryGroups=flyflorweb
+Group=flyflor
+WorkingDirectory=/opt/flyflor/current
+ExecStart=/opt/flyflor/current/kernel/bun /opt/flyflor/current/public.js
+Environment=FLYFLOR_ORIGIN=https://{{host}}
+LoadCredential=access:/etc/flyflor/access
+RuntimeDirectory=flyflorprovider
+RuntimeDirectoryMode=0750
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=yes
+UMask=0077
+LimitCORE=0
+MemoryMax=750M
+TasksMax=64
+TimeoutStartSec=infinity
+TimeoutStopSec=infinity
+
+[Install]
+WantedBy=multi-user.target
